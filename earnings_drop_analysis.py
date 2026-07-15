@@ -167,8 +167,10 @@ def analyze_ticker(ticker: str, years: int) -> tuple[list[Event], bool]:
     trading_days = close.index
 
     # --- תאריכי דוחות ---
+    # 4 רבעונים בשנה + מרווח ביטחון (מנות עתידיות + פרסומים כפולים) כדי לכסות
+    # את מלוא חלון ה-years אחורה גם כשיש שורות עתידיות ברשימה.
     try:
-        edf = tk.get_earnings_dates(limit=4 * years + 8)
+        edf = tk.get_earnings_dates(limit=4 * years + 12)
     except Exception:
         edf = None
     if edf is None or edf.empty:
